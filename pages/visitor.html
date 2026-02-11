@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>النادي العلمي - بوابة الزوار</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #2196F3;
+            --dark-blue: #0D47A1;
+            --primary-teal: #00adb5;
+            --dark-teal: #007c7f;
+            --bg-dark: #0A1929;
+            --bg-darker: #07121F;
+            --text-light: #EEEEEE;
+            --text-dim: rgba(238, 238, 238, 0.7);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-darker));
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .visitor-header {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.95), rgba(13, 71, 161, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(33, 150, 243, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-area img {
+            width: 60px;
+            height: 60px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s;
+        }
+
+        .logo-area img:hover {
+            transform: scale(1.1);
+        }
+
+        .logo-text h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .logo-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.8rem;
+            margin: 0;
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-nav a.active {
+            background: white;
+            color: var(--primary-blue);
+            border-color: white;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .visitor-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .login-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .login-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .home-btn {
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .home-btn:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            padding-top: 120px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        /* Hero Section */
+        .visitor-hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(33, 150, 243, 0.05));
+            border-radius: 40px;
+            margin-bottom: 4rem;
+            padding: 4rem;
+            border: 1px solid rgba(33, 150, 243, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        /* إصلاح مشكلة التلوين الأصفر */
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #2196F3, #00adb5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-motto {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .motto-item {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border: 2px solid;
+        }
+
+        .motto-unity {
+            background: rgba(33, 150, 243, 0.2);
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .motto-effort {
+            background: rgba(255, 152, 0, 0.2);
+            border-color: #FF9800;
+            color: #FF9800;
+        }
+
+        .motto-excellence {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        /* Section Headers - تم إصلاح مشكلة التلوين */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header.blue h2 {
+            background: linear-gradient(135deg, #2196F3, #00adb5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.2);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.8rem;
+        }
+
+        .project-title {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .project-description {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: rgba(33, 150, 243, 0.2);
+            color: var(--primary-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Activities Grid */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            border-color: #00adb5;
+            box-shadow: 0 15px 30px rgba(0, 173, 181, 0.2);
+        }
+
+        .activity-card h3 {
+            color: #00adb5;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .activity-card p {
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: rgba(238, 238, 238, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .activity-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comment-form {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .comment-form textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+        }
+
+        .comment-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.2);
+        }
+
+        .comment-form input {
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 250px;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comment-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .comment-author strong {
+            color: var(--primary-blue);
+        }
+
+        .comment-date {
+            color: rgba(238, 238, 238, 0.5);
+            font-size: 0.8rem;
+        }
+
+        .comment-text {
+            color: rgba(238, 238, 238, 0.9);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin: 4rem 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-blue);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: white;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-card p {
+            color: var(--text-dim);
+        }
+
+        .contact-card .fa-envelope { color: #2196F3; }
+        .contact-card .fa-phone { color: #00adb5; }
+        .contact-card .fa-map-marker-alt { color: #FF9800; }
+
+        /* Footer */
+        .visitor-footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: rgba(238, 238, 238, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2196F3, #0D47A1);
+            color: white;
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .visitor-hero {
+                padding: 3rem 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .projects-grid,
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .comments-section {
+                padding: 1.5rem;
+            }
+            
+            .comment-form input {
+                width: 100%;
+                margin-bottom: 1rem;
+            }
+            
+            .user-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero-motto {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .motto-item {
+                width: 100%;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="visitor-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="../assets/svg/Image1.png" alt="شعار النادي العلمي">
+                <div class="logo-text">
+                    <h1>النادي العلمي</h1>
+                    <p>بوابة الزوار</p>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#projects"><i class="fas fa-rocket"></i> المشاريع</a></li>
+                    <li><a href="#activities"><i class="fas fa-calendar"></i> الأنشطة</a></li>
+                    <li><a href="#comments"><i class="fas fa-comments"></i> التعليقات</a></li>
+                    <li><a href="#contact"><i class="fas fa-envelope"></i> تواصل</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <span class="visitor-badge">
+                    <i class="fas fa-user"></i> زائر
+                </span>
+                <button class="login-btn" onclick="goToLogin()">
+                    <i class="fas fa-sign-in-alt"></i> دخول النشطاء
+                </button>
+                <button class="home-btn" onclick="goToHome()">
+                    <i class="fas fa-arrow-right"></i> العودة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="visitor-hero">
+            <div>
+                <h1 class="hero-title">مرحباً بكم في النادي العلمي</h1>
+                <p class="hero-subtitle">
+                    استكشف عالم الإبداع والمعرفة معنا. تصفح أحدث المشاريع العلمية، 
+                    شارك في الفعاليات، وكن جزءاً من مجتمعنا المتميز.
+                </p>
+                
+                <div class="hero-motto">
+                    <span class="motto-item motto-unity"><i class="fas fa-users"></i> وحدة</span>
+                    <span class="motto-item motto-effort"><i class="fas fa-tasks"></i> اجتهاد</span>
+                    <span class="motto-item motto-excellence"><i class="fas fa-star"></i> تميز</span>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem;">
+                    <button class="btn btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-rocket"></i> استكشاف المشاريع
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('comments').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-comment"></i> شارك رأيك
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-project-diagram"></i>
+                <h3 id="totalProjects">0</h3>
+                <p>مشروع علمي</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3 id="totalMembers">25+</h3>
+                <p>عضو نشط</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3 id="totalActivities">0</h3>
+                <p>فعالية</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-comments"></i>
+                <h3 id="totalComments">0</h3>
+                <p>تعليق</p>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <section id="projects" style="margin: 5rem 0;">
+            <div class="section-header blue">
+                <h2><i class="fas fa-rocket"></i> المشاريع العلمية</h2>
+                <p>استكشف أحدث الإبداعات والمشاريع المتميزة لأعضاء النادي</p>
+            </div>
+            
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" style="margin: 5rem 0;">
+            <div class="section-header blue">
+                <h2><i class="fas fa-calendar-alt"></i> الأنشطة والفعاليات</h2>
+                <p>شارك معنا في الفعاليات العلمية والندوات والورش التدريبية</p>
+            </div>
+            
+            <div class="activities-grid" id="activitiesGrid"></div>
+        </section>
+
+        <!-- Comments Section -->
+        <section id="comments" class="comments-section">
+            <div class="section-header blue">
+                <h2><i class="fas fa-comments"></i> التعليقات والتفاعل</h2>
+                <p>شاركنا رأيك واقتراحاتك حول مشاريعنا وفعالياتنا</p>
+            </div>
+            
+            <!-- Comment Form -->
+            <div class="comment-form">
+                <h3 style="color: #2196F3; margin-bottom: 1.5rem;">
+                    <i class="fas fa-comment-medical"></i> اترك تعليقك
+                </h3>
+                <textarea id="visitorComment" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                    <input type="text" id="visitorName" placeholder="اسمك (اختياري)">
+                    <button class="btn btn-primary" onclick="addVisitorComment()">
+                        <i class="fas fa-paper-plane"></i> نشر التعليق
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Comments List -->
+            <div id="visitorCommentsList"></div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-header blue">
+                <h2><i class="fas fa-envelope"></i> تواصل معنا</h2>
+                <p>نحن هنا للإجابة على استفساراتك واستقبال مقترحاتك</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>البريد الإلكتروني</h3>
+                    <p>sayafyoucef3@gmil.com</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>الهاتف</h3>
+                    <p>.....</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>مقر النادي</h3>
+                    <p>المدرسة العليا للأساتذة بالأغواط -الجزائر</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="visitor-footer">
+    <div class="social-links">
+        <!-- رابط فيسبوك -->
+        <a href="https://www.facebook.com/share/1CzMSK7n2G/" target="_blank" rel="noopener noreferrer" title="فيسبوك">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <!-- رابط إنستغرام -->
+        <a href="https://www.instagram.com/mathematics_and_astronomy_club?igsh=MXBoMG5vNjN6YmJsaA==" target="_blank" rel="noopener noreferrer" title="إنستغرام">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+    <p class="copyright">
+          جميع الحقوق محفوظة © 2025 
+    </p>
+</footer>
+
+    <script src="../auth.js"></script>
+    <script src="../db.js"></script>
+    <script>
+        // تهيئة قاعدة البيانات
+        initializeDB();
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVisitorData();
+            setupNavigation();
+        });
+        
+        function setupNavigation() {
+            document.querySelectorAll('.main-nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                        
+                        document.querySelectorAll('.main-nav a').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                });
+            });
+        }
+        
+        function loadVisitorData() {
+            loadStatistics();
+            loadProjects();
+            loadActivities();
+            loadComments();
+        }
+        
+        function loadStatistics() {
+            try {
+                const projects = Database.getProjects();
+                const activities = Database.getActivities();
+                const comments = Database.getComments();
+                
+                document.getElementById('totalProjects').textContent = projects.length;
+                document.getElementById('totalActivities').textContent = activities.length;
+                document.getElementById('totalComments').textContent = comments.filter(c => c.status === 'approved').length;
+            } catch (e) {
+                console.log('Error loading statistics:', e);
+            }
+        }
+        
+        function loadProjects() {
+            try {
+                const projects = Database.getProjects();
+                const container = document.getElementById('projectsGrid');
+                
+                if (projects.length === 0) {
+                    container.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: rgba(238, 238, 238, 0.5);"><i class="fas fa-project-diagram" style="font-size: 3rem; margin-bottom: 1rem;"></i><p>لا توجد مشاريع لعرضها حالياً</p></div>';
+                    return;
+                }
+                
+                container.innerHTML = projects.slice(0, 6).map(project => `
+                    <div class="project-card">
+                        <img src="${project.image || '../assets/imgs/default-project.png'}" alt="${project.title}" class="project-image">
+                        <div class="project-content">
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-description">${project.description.substring(0, 100)}...</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span class="project-category"><i class="fas fa-tag"></i> ${project.category || 'عام'}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading projects:', e);
+            }
+        }
+        
+        function loadActivities() {
+            try {
+                const activities = Database.getActivities();
+                const container = document.getElementById('activitiesGrid');
+                
+                if (activities.length === 0) {
+                    container.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: rgba(238, 238, 238, 0.5);"><i class="fas fa-calendar-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i><p>لا توجد أنشطة معروضة حالياً</p></div>';
+                    return;
+                }
+                
+                container.innerHTML = activities.slice(0, 6).map(activity => `
+                    <div class="activity-card">
+                        <h3>${activity.title}</h3>
+                        <p>${activity.description.substring(0, 100)}...</p>
+                        <div class="activity-meta">
+                            ${activity.date ? `<span><i class="fas fa-calendar"></i> ${new Date(activity.date).toLocaleDateString('ar-SA')}</span>` : ''}
+                            ${activity.location ? `<span><i class="fas fa-map-marker-alt"></i> ${activity.location}</span>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading activities:', e);
+            }
+        }
+        
+        function loadComments() {
+            try {
+                const comments = Database.getComments();
+                const container = document.getElementById('visitorCommentsList');
+                
+                const approvedComments = comments.filter(c => c.status === 'approved');
+                
+                if (approvedComments.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: rgba(238, 238, 238, 0.5);"><i class="fas fa-comments" style="font-size: 3rem; margin-bottom: 1rem;"></i><p>لا توجد تعليقات بعد. كن أول من يعلق!</p></div>';
+                    return;
+                }
+                
+                const sortedComments = [...approvedComments].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                
+                container.innerHTML = sortedComments.slice(0, 5).map(comment => `
+                    <div class="comment-item">
+                        <div class="comment-author">
+                            <i class="fas fa-user-circle" style="color: #2196F3;"></i>
+                            <strong>${comment.author || 'زائر'}</strong>
+                            <span class="comment-date"><i class="fas fa-clock"></i> ${new Date(comment.createdAt).toLocaleDateString('ar-SA')}</span>
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading comments:', e);
+            }
+        }
+        
+        function addVisitorComment() {
+            const text = document.getElementById('visitorComment').value.trim();
+            const author = document.getElementById('visitorName').value.trim() || 'زائر';
+            
+            if (!text) {
+                alert('يرجى كتابة تعليق قبل النشر');
+                return;
+            }
+            
+            const comment = {
+                text: text,
+                author: author,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            
+            const addedComment = Database.addComment(comment);
+            if (addedComment) {
+                alert('شكراً لك! تم إرسال تعليقك بنجاح وسيظهر بعد المراجعة.');
+                document.getElementById('visitorComment').value = '';
+                document.getElementById('visitorName').value = '';
+                loadVisitorData();
+            }
+        }
+        
+        function goToLogin() {
+            window.location.href = "../index.html";
+        }
+        
+        function goToHome() {
+            window.location.href = "../index.html";
+        }
+    </script>
+</body>
+</html>

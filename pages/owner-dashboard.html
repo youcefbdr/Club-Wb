@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../admin.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- 📚 مكتبات PDF - الإصدارات المستقرة -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <title>لوحة تحكم المالك - النادي العلمي</title>
+    <style>
+        :root {
+            --owner-color: #4caf50;
+            --owner-dark: #2e7d32;
+            --admin-color: #ff9800;
+            --admin-dark: #f57c00;
+            --primary-color: #00adb5;
+            --dark-color: #0a1929;
+            --light-color: #eeeeee;
+            --card-bg: rgba(10, 25, 41, 0.8);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        .owner-nav {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.95), rgba(46, 125, 50, 0.95));
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+        
+        .logo h2 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .owner-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info span {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Dashboard Container */
+        .dashboard-container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: rgba(10, 25, 41, 0.95);
+            border-left: 1px solid rgba(76, 175, 80, 0.2);
+            padding: 2rem 0;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin: 0.25rem 0;
+        }
+        
+        .sidebar-menu li a {
+            display: block;
+            padding: 0.8rem 2rem;
+            color: rgba(238, 238, 238, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            border-right: 4px solid transparent;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .sidebar-menu li a:hover {
+            background: rgba(76, 175, 80, 0.1);
+            border-right-color: var(--owner-color);
+            color: white;
+        }
+        
+        .sidebar-menu li.active a {
+            background: rgba(76, 175, 80, 0.15);
+            border-right-color: var(--owner-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .section-header h1 {
+            color: var(--owner-color);
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        /* Buttons */
+        .add-btn {
+            background: var(--owner-color);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .add-btn:hover {
+            background: var(--owner-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--owner-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--owner-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .refresh-btn, .view-codes-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .refresh-btn {
+            background: rgba(33, 150, 243, 0.15);
+            color: #2196f3;
+            border: 1px solid rgba(33, 150, 243, 0.3);
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(33, 150, 243, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .view-codes-btn {
+            background: rgba(156, 39, 176, 0.15);
+            color: #9c27b0;
+            border: 1px solid rgba(156, 39, 176, 0.3);
+        }
+        
+        .view-codes-btn:hover {
+            background: rgba(156, 39, 176, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .btn-pdf {
+            background: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-pdf:hover {
+            background: rgba(244, 67, 54, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Stats Cards */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .admin-stat-card {
+            background: rgba(76, 175, 80, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .admin-stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--owner-color);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.2);
+        }
+        
+        .admin-stat-card h3 {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .admin-stat-card p {
+            font-size: 2rem;
+            color: var(--owner-color);
+            font-weight: 700;
+        }
+        
+        /* Admin Codes Section */
+        .admin-codes-section {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+        
+        .admin-codes-section h2 {
+            color: var(--owner-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-code-item {
+            background: rgba(57, 62, 70, 0.6);
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 173, 181, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .admin-code-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--owner-color);
+        }
+        
+        .admin-code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .admin-name {
+            color: var(--owner-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .admin-code-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .code-label {
+            color: rgba(238, 238, 238, 0.6);
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .code-value {
+            color: #00adb5;
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .edit-btn {
+            background: rgba(33, 150, 243, 0.15);
+            color: #2196f3;
+            border: 1px solid rgba(33, 150, 243, 0.3);
+        }
+        
+        .edit-btn:hover {
+            background: rgba(33, 150, 243, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .delete-btn {
+            background: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .delete-btn:hover {
+            background: rgba(244, 67, 54, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .toggle-btn {
+            background: rgba(255, 152, 0, 0.15);
+            color: #ff9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+        
+        .toggle-btn:hover {
+            background: rgba(255, 152, 0, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .show-code-btn {
+            background: rgba(156, 39, 176, 0.15);
+            color: #9c27b0;
+            border: 1px solid rgba(156, 39, 176, 0.3);
+        }
+        
+        .show-code-btn:hover {
+            background: rgba(156, 39, 176, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Tables */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .admin-table th {
+            background: rgba(76, 175, 80, 0.15);
+            padding: 1rem;
+            text-align: right;
+            color: var(--owner-color);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        .admin-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .admin-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .admin-status.active {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4caf50;
+        }
+        
+        .admin-status.inactive {
+            background: rgba(244, 67, 54, 0.15);
+            color: #f44336;
+        }
+        
+        /* Image Upload Styles */
+        .image-upload-container {
+            border: 2px dashed rgba(76, 175, 80, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(76, 175, 80, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+        
+        .image-upload-container:hover {
+            border-color: var(--owner-color);
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .image-upload-container i {
+            font-size: 3rem;
+            color: var(--owner-color);
+            margin-bottom: 1rem;
+        }
+        
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .image-preview.active {
+            display: block;
+        }
+        
+        .image-preview-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .remove-image-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .remove-image-btn:hover {
+            transform: scale(1.1);
+            background: #d32f2f;
+        }
+        
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--owner-color);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .project-content {
+            padding: 1.2rem;
+        }
+        
+        .project-content h3 {
+            color: var(--owner-color);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        
+        .project-content p {
+            color: rgba(238, 238, 238, 0.8);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        /* Comment Item */
+        .comment-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.98), rgba(10, 25, 41, 0.95));
+            border-radius: 20px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--owner-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .modal-header h2 {
+            color: var(--owner-color);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .close-modal {
+            font-size: 1.5rem;
+            color: rgba(238, 238, 238, 0.7);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--owner-color);
+        }
+        
+        /* Form */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--owner-color);
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.2);
+        }
+        
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+        
+        .permission-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .permission-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            color: rgba(238, 238, 238, 0.9);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* No Data */
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: rgba(238, 238, 238, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 240px;
+            }
+            
+            .admin-code-info {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+                border-left: none;
+                border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 0 1rem;
+            }
+            
+            .sidebar-menu li {
+                flex-shrink: 0;
+            }
+            
+            .sidebar-menu li a {
+                border-right: none;
+                border-bottom: 3px solid transparent;
+                padding: 0.8rem 1.2rem;
+            }
+            
+            .sidebar-menu li.active a {
+                border-right: none;
+                border-bottom-color: var(--owner-color);
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .permissions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .user-info {
+                flex-direction: column;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="owner-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../assets/svg/Image1.png" alt="شعار النادي" />
+                <h2>لوحة تحكم المالك <span class="owner-badge">👑 مالك</span></h2>
+            </div>
+            <div class="user-info">
+                <span id="userName"><i class="fas fa-crown"></i> مالك الموقع</span>
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#" onclick="showSection('dashboard')"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#" onclick="showSection('admins')"><i class="fas fa-users-cog"></i> إدارة المشرفين</a></li>
+                <li><a href="#" onclick="showSection('projects')"><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="#" onclick="showSection('comments')"><i class="fas fa-comments"></i> التعليقات</a></li>
+                <li><a href="#" onclick="showSection('activities')"><i class="fas fa-calendar-alt"></i> الأنشطة</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h1><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h1>
+                </div>
+                
+                <p style="color: rgba(238, 238, 238, 0.8); margin-bottom: 2rem;">
+                    مرحباً بك، مالك الموقع 👑 لديك صلاحيات كاملة على جميع أجزاء الموقع
+                </p>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <button class="refresh-btn" onclick="loadDashboardData()">
+                        <i class="fas fa-sync-alt"></i> تحديث البيانات
+                    </button>
+                    <button class="view-codes-btn" onclick="showAllAdminCodes()">
+                        <i class="fas fa-qrcode"></i> عرض جميع الأكواد
+                    </button>
+                </div>
+                
+                <div class="admin-stats">
+                    <div class="admin-stat-card">
+                        <h3>عدد المشرفين</h3>
+                        <p id="totalAdmins">0</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>المشرفين النشطين</h3>
+                        <p id="activeAdmins">0</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>إجمالي المشاريع</h3>
+                        <p id="totalProjects">0</p>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h3>التعليقات المعلقة</h3>
+                        <p id="pendingComments">0</p>
+                    </div>
+                </div>
+                
+                <!-- Recent Admin Codes -->
+                <div class="admin-codes-section">
+                    <h2><i class="fas fa-key"></i> أكواد المشرفين الأخيرة</h2>
+                    <div id="adminCodesList"></div>
+                </div>
+            </section>
+
+            <!-- Admins Section -->
+            <section id="admins-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-users-cog"></i> إدارة المشرفين</h1>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-pdf" onclick="exportAdminsToPDF()">
+                            <i class="fas fa-file-pdf"></i> تصدير PDF
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportAdminsData()">
+                            <i class="fas fa-download"></i> تصدير JSON
+                        </button>
+                        <button class="add-btn" onclick="openAddAdminModal()">
+                            <i class="fas fa-plus"></i> إضافة مشرف
+                        </button>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 1.5rem; overflow-x: auto;">
+                    <table class="admin-table" id="adminsTable">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>البريد الإلكتروني</th>
+                                <th>الصلاحيات</th>
+                                <th>الحالة</th>
+                                <th>آخر دخول</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-project-diagram"></i> إدارة المشاريع</h1>
+                    <button class="add-btn" onclick="openAddProjectModal()">
+                        <i class="fas fa-plus"></i> إضافة مشروع
+                    </button>
+                </div>
+                
+                <div class="projects-grid" id="ownerProjectsGrid"></div>
+            </section>
+
+            <!-- Comments Section -->
+            <section id="comments-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-comments"></i> إدارة التعليقات</h1>
+                    <button class="refresh-btn" onclick="loadComments()">
+                        <i class="fas fa-sync-alt"></i> تحديث
+                    </button>
+                </div>
+                
+                <div id="commentsManagement"></div>
+            </section>
+
+            <!-- Activities Section -->
+            <section id="activities-section" class="content-section">
+                <div class="section-header">
+                    <h1><i class="fas fa-calendar-alt"></i> إدارة الأنشطة</h1>
+                    <button class="add-btn" onclick="openAddActivityModal()">
+                        <i class="fas fa-plus"></i> إضافة نشاط
+                    </button>
+                </div>
+                
+                <div id="activitiesManagement"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div class="modal" id="addAdminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> إضافة مشرف جديد</h2>
+                <span class="close-modal" onclick="closeAddAdminModal()">&times;</span>
+            </div>
+            <form id="addAdminForm">
+                <div class="form-group">
+                    <label>اسم المشرف *</label>
+                    <input type="text" id="newAdminName" placeholder="أدخل اسم المشرف الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني *</label>
+                    <input type="email" id="newAdminEmail" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور *</label>
+                    <input type="password" id="newAdminPassword" placeholder="أدخل كلمة مرور قوية" required>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="generateAdminPassword()" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                            <i class="fas fa-random"></i> توليد
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="togglePasswordVisibility('newAdminPassword')" style="font-size: 0.8rem; padding: 0.4rem 0.8rem;">
+                            <i class="fas fa-eye"></i> إظهار
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>الصلاحيات *</label>
+                    <div class="permissions-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="permProjects" value="projects" checked>
+                            <label for="permProjects">إدارة المشاريع</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="permComments" value="comments" checked>
+                            <label for="permComments">إدارة التعليقات</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="permActivities" value="activities">
+                            <label for="permActivities">إدارة الأنشطة</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="permAll" onchange="toggleAllPermissions()">
+                            <label for="permAll">جميع الصلاحيات</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddAdminModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> إضافة المشرف
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Admin Modal -->
+    <div class="modal" id="editAdminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-edit"></i> تعديل المشرف</h2>
+                <span class="close-modal" onclick="closeEditAdminModal()">&times;</span>
+            </div>
+            <form id="editAdminForm">
+                <input type="hidden" id="editAdminId">
+                <div class="form-group">
+                    <label>اسم المشرف *</label>
+                    <input type="text" id="editAdminName" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني *</label>
+                    <input type="email" id="editAdminEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور الجديدة</label>
+                    <input type="password" id="editAdminPassword" placeholder="اتركه فارغاً للحفاظ على الكلمة الحالية">
+                </div>
+                <div class="form-group">
+                    <label>الصلاحيات</label>
+                    <div class="permissions-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="editPermProjects" value="projects">
+                            <label for="editPermProjects">إدارة المشاريع</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="editPermComments" value="comments">
+                            <label for="editPermComments">إدارة التعليقات</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="editPermActivities" value="activities">
+                            <label for="editPermActivities">إدارة الأنشطة</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditAdminModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Code Modal -->
+    <div class="modal" id="adminCodeModal">
+        <div class="modal-content" style="border-color: #9c27b0;">
+            <div class="modal-header">
+                <h2 style="color: #9c27b0;"><i class="fas fa-qrcode"></i> كود الدخول للمشرف</h2>
+                <span class="close-modal" onclick="closeAdminCodeModal()">&times;</span>
+            </div>
+            
+            <div style="background: rgba(156, 39, 176, 0.1); border-radius: 15px; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid rgba(156, 39, 176, 0.3);">
+                <h4 style="color: #9c27b0; margin-bottom: 1rem; text-align: center;">
+                    <i class="fas fa-shield-alt"></i> معلومات الدخول الخاصة بالمشرف
+                </h4>
+                
+                <div style="display: grid; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 10px; border: 1px solid rgba(156, 39, 176, 0.3);">
+                        <div style="color: rgba(238, 238, 238, 0.7); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            👤 اسم المشرف:
+                        </div>
+                        <div style="color: #9c27b0; font-family: monospace; font-size: 1.1rem; word-break: break-all;" id="codeAdminName"></div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 10px; border: 1px solid rgba(156, 39, 176, 0.3);">
+                        <div style="color: rgba(238, 238, 238, 0.7); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            📧 البريد الإلكتروني:
+                        </div>
+                        <div style="color: #9c27b0; font-family: monospace; font-size: 1.1rem; word-break: break-all;" id="codeAdminEmail"></div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 10px; border: 1px solid rgba(156, 39, 176, 0.3);">
+                        <div style="color: rgba(238, 238, 238, 0.7); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            🔑 كود الدخول السري:
+                        </div>
+                        <div style="color: #9c27b0; font-family: monospace; font-size: 1.1rem; word-break: break-all;" id="adminSecretCode"></div>
+                    </div>
+                    <div style="background: rgba(0, 0, 0, 0.3); padding: 1rem; border-radius: 10px; border: 1px solid rgba(156, 39, 176, 0.3);">
+                        <div style="color: rgba(238, 238, 238, 0.7); font-size: 0.9rem; margin-bottom: 0.5rem;">
+                            🔗 رابط الدخول:
+                        </div>
+                        <div style="color: #9c27b0; font-family: monospace; font-size: 0.9rem; word-break: break-all;" id="adminLoginLink"></div>
+                    </div>
+                </div>
+                
+                <button id="copyCodeBtn" class="btn btn-primary" style="background: #9c27b0; width: 100%;" onclick="copyAdminCode()">
+                    <i class="fas fa-copy"></i> نسخ جميع المعلومات
+                </button>
+                
+                <div style="background: rgba(255, 152, 0, 0.1); border: 1px solid rgba(255, 152, 0, 0.3); border-radius: 10px; padding: 1rem; margin-top: 1.5rem; color: #ff9800; font-size: 0.85rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>هام جداً:</strong> احفظ هذه المعلومات في مكان آمن. سيحتاج المشرف إلى كود الدخول السري للدخول إلى لوحة التحكم.
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeAdminCodeModal()" style="flex: 1;">
+                    <i class="fas fa-check"></i> تم الحفظ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal - مع رفع الصور -->
+    <div class="modal" id="addProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> إضافة مشروع جديد</h2>
+                <span class="close-modal" onclick="closeAddProjectModal()">&times;</span>
+            </div>
+            <form id="addProjectForm">
+                <div class="form-group">
+                    <label>عنوان المشروع *</label>
+                    <input type="text" id="projectTitle" placeholder="أدخل عنوان المشروع" required>
+                </div>
+                <div class="form-group">
+                    <label>وصف المشروع *</label>
+                    <textarea id="projectDescription" rows="4" placeholder="أدخل وصف المشروع" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>التصنيف *</label>
+                    <select id="projectCategory" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="ويب">ويب</option>
+                        <option value="جوال">جوال</option>
+                        <option value="تصميم">تصميم</option>
+                        <option value="روبوتات">روبوتات</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>صورة المشروع</label>
+                    <div class="image-upload-container" onclick="document.getElementById('projectImageInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p style="color: rgba(238, 238, 238, 0.8); margin-top: 0.5rem;">اضغط لرفع صورة المشروع</p>
+                        <p style="color: rgba(238, 238, 238, 0.5); font-size: 0.8rem; margin-top: 0.5rem;">PNG, JPG, GIF - حد أقصى 5MB</p>
+                    </div>
+                    <input type="file" id="projectImageInput" accept="image/*" style="display: none;" onchange="previewProjectImage(event)">
+                    <div id="projectImagePreviewContainer" class="image-preview-container" style="display: none;">
+                        <img id="projectImagePreview" class="image-preview active" src="" alt="معاينة الصورة">
+                        <button type="button" class="remove-image-btn" onclick="removeProjectImage()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddProjectModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> إضافة المشروع
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Project Modal - مع رفع الصور -->
+    <div class="modal" id="editProjectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> تعديل المشروع</h2>
+                <span class="close-modal" onclick="closeEditProjectModal()">&times;</span>
+            </div>
+            <form id="editProjectForm">
+                <input type="hidden" id="editProjectId">
+                <div class="form-group">
+                    <label>عنوان المشروع *</label>
+                    <input type="text" id="editProjectTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>وصف المشروع *</label>
+                    <textarea id="editProjectDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>التصنيف *</label>
+                    <select id="editProjectCategory" required>
+                        <option value="">اختر التصنيف</option>
+                        <option value="ويب">ويب</option>
+                        <option value="جوال">جوال</option>
+                        <option value="تصميم">تصميم</option>
+                        <option value="روبوتات">روبوتات</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>صورة المشروع</label>
+                    <div class="image-upload-container" onclick="document.getElementById('editProjectImageInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p style="color: rgba(238, 238, 238, 0.8); margin-top: 0.5rem;">اضغط لتغيير صورة المشروع</p>
+                    </div>
+                    <input type="file" id="editProjectImageInput" accept="image/*" style="display: none;" onchange="previewEditProjectImage(event)">
+                    <div id="editProjectImagePreviewContainer" class="image-preview-container" style="display: none;">
+                        <img id="editProjectImagePreview" class="image-preview active" src="" alt="معاينة الصورة">
+                        <button type="button" class="remove-image-btn" onclick="removeEditProjectImage()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditProjectModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> حفظ التغييرات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Activity Modal -->
+    <div class="modal" id="addActivityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> إضافة نشاط جديد</h2>
+                <span class="close-modal" onclick="closeAddActivityModal()">&times;</span>
+            </div>
+            <form id="addActivityForm">
+                <div class="form-group">
+                    <label>عنوان النشاط *</label>
+                    <input type="text" id="activityTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>وصف النشاط *</label>
+                    <textarea id="activityDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>تاريخ النشاط</label>
+                    <input type="date" id="activityDate">
+                </div>
+                <div class="form-group">
+                    <label>المكان</label>
+                    <input type="text" id="activityLocation" placeholder="أدخل مكان النشاط">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddActivityModal()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> إضافة النشاط
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../auth.js"></script>
+    <script src="../db.js"></script>
+    <script>
+        // ========== تهيئة الصفحة ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!requireAuth('owner')) return;
+            
+            updateUserName();
+            loadDashboardData();
+            setupEventListeners();
+        });
+        
+        let currentEditingAdminId = null;
+        let lastAddedAdminCode = null;
+        let currentProjectImage = null;
+        let currentEditProjectImage = null;
+        
+        // ========== تحديث اسم المستخدم ==========
+        function updateUserName() {
+            const user = getCurrentUser();
+            if (user && user.name) {
+                document.getElementById('userName').innerHTML = `<i class="fas fa-crown"></i> ${user.name}`;
+            }
+        }
+        
+        // ========== تحميل البيانات ==========
+        function loadDashboardData() {
+            loadDashboardStats();
+            loadAdminsTable();
+            loadAdminCodes();
+            loadProjects();
+            loadComments();
+            loadActivities();
+        }
+        
+        function loadDashboardStats() {
+            try {
+                const admins = Database.getAdmins();
+                const projects = Database.getProjects();
+                const comments = Database.getComments();
+                
+                document.getElementById('totalAdmins').textContent = admins.length;
+                document.getElementById('activeAdmins').textContent = admins.filter(a => a.active).length;
+                document.getElementById('totalProjects').textContent = projects.length;
+                document.getElementById('pendingComments').textContent = comments.filter(c => c.status === 'pending').length;
+            } catch (e) {
+                console.log('Error loading stats:', e);
+            }
+        }
+        
+        function loadAdminsTable() {
+            try {
+                const admins = Database.getAdmins();
+                const tbody = document.getElementById('adminsTableBody');
+                
+                if (admins.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem;">لا توجد مشرفين مسجلين بعد</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = admins.map(admin => `
+                    <tr>
+                        <td><strong>${admin.name}</strong>${admin.secretCode ? `<br><small style="color: #9c27b0;">كود: ${admin.secretCode}</small>` : ''}</td>
+                        <td>${admin.email}</td>
+                        <td><small>${(admin.permissions || []).map(p => {
+                            if (p === 'projects') return 'مشاريع';
+                            if (p === 'comments') return 'تعليقات';
+                            if (p === 'activities') return 'أنشطة';
+                            return p;
+                        }).join(' - ')}</small></td>
+                        <td><span class="admin-status ${admin.active ? 'active' : 'inactive'}">${admin.active ? 'نشط' : 'غير نشط'}</span></td>
+                        <td><small>${admin.lastLogin ? new Date(admin.lastLogin).toLocaleDateString('ar-SA') : 'لم يسجل دخول'}</small></td>
+                        <td>
+                            <div style="display: flex; gap: 0.3rem; flex-wrap: wrap;">
+                                <button class="action-btn edit-btn" onclick="openEditAdminModal(${admin.id})" title="تعديل"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn show-code-btn" onclick="showAdminCode(${admin.id})" title="عرض الكود"><i class="fas fa-qrcode"></i></button>
+                                <button class="action-btn toggle-btn" onclick="toggleAdminStatus(${admin.id})" title="${admin.active ? 'تعطيل' : 'تفعيل'}">${admin.active ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>'}</button>
+                                <button class="action-btn delete-btn" onclick="deleteAdmin(${admin.id})" title="حذف"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading admins table:', e);
+            }
+        }
+        
+        function loadAdminCodes() {
+            try {
+                const admins = Database.getAdmins();
+                const container = document.getElementById('adminCodesList');
+                
+                if (admins.length === 0) {
+                    container.innerHTML = '<div class="no-data">لا توجد أكواد مشرفين لعرضها</div>';
+                    return;
+                }
+                
+                const recentAdmins = [...admins].slice(-5).reverse();
+                
+                container.innerHTML = recentAdmins.map(admin => `
+                    <div class="admin-code-item">
+                        <div class="admin-code-header">
+                            <div class="admin-name">${admin.name}</div>
+                            <span class="admin-status ${admin.active ? 'active' : 'inactive'}">${admin.active ? 'نشط' : 'غير نشط'}</span>
+                        </div>
+                        <div class="admin-code-info">
+                            <div>
+                                <div class="code-label">البريد الإلكتروني</div>
+                                <div class="code-value">${admin.email}</div>
+                            </div>
+                            <div>
+                                <div class="code-label">كود الدخول</div>
+                                <div class="code-value">${admin.secretCode || 'غير متوفر'}</div>
+                            </div>
+                        </div>
+                        <div class="admin-actions">
+                            <button class="action-btn show-code-btn" onclick="showAdminCode(${admin.id})">
+                                <i class="fas fa-qrcode"></i> عرض الكود
+                            </button>
+                            <button class="action-btn edit-btn" onclick="openEditAdminModal(${admin.id})">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading admin codes:', e);
+            }
+        }
+        
+        function loadProjects() {
+            try {
+                const projects = Database.getProjects();
+                const container = document.getElementById('ownerProjectsGrid');
+                
+                if (projects.length === 0) {
+                    container.innerHTML = '<div class="no-data">لا توجد مشاريع لعرضها</div>';
+                    return;
+                }
+                
+                container.innerHTML = projects.map(project => `
+                    <div class="project-card">
+                        <img src="${project.image || '../assets/imgs/default-project.png'}" alt="${project.title}" class="project-image">
+                        <div class="project-content">
+                            <h3>${project.title}</h3>
+                            <p>${project.description.length > 100 ? project.description.substring(0, 100) + '...' : project.description}</p>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <span style="color: rgba(238,238,238,0.6); font-size: 0.8rem;">
+                                    <i class="fas fa-tag"></i> ${project.category || 'عام'}
+                                </span>
+                                <span style="color: rgba(238,238,238,0.6); font-size: 0.8rem;">
+                                    <i class="fas fa-calendar"></i> ${new Date(project.createdAt).toLocaleDateString('ar-SA')}
+                                </span>
+                            </div>
+                            <div class="project-actions">
+                                <button onclick="openEditProjectModal(${project.id})" class="action-btn edit-btn"><i class="fas fa-edit"></i> تعديل</button>
+                                <button onclick="deleteProject(${project.id})" class="action-btn delete-btn"><i class="fas fa-trash"></i> حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading projects:', e);
+            }
+        }
+        
+        function loadComments() {
+            try {
+                const comments = Database.getComments();
+                const container = document.getElementById('commentsManagement');
+                
+                const pendingComments = comments.filter(c => c.status === 'pending');
+                const approvedComments = comments.filter(c => c.status === 'approved');
+                const rejectedComments = comments.filter(c => c.status === 'rejected');
+                
+                container.innerHTML = `
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #ff9800; margin-bottom: 1rem;"><i class="fas fa-clock"></i> التعليقات المعلقة (${pendingComments.length})</h3>
+                        ${renderCommentsList(pendingComments)}
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="color: #4caf50; margin-bottom: 1rem;"><i class="fas fa-check-circle"></i> التعليقات المقبولة (${approvedComments.length})</h3>
+                        ${renderCommentsList(approvedComments)}
+                    </div>
+                    <div>
+                        <h3 style="color: #f44336; margin-bottom: 1rem;"><i class="fas fa-times-circle"></i> التعليقات المرفوضة (${rejectedComments.length})</h3>
+                        ${renderCommentsList(rejectedComments)}
+                    </div>
+                `;
+            } catch (e) {
+                console.log('Error loading comments:', e);
+            }
+        }
+        
+        function renderCommentsList(comments) {
+            if (comments.length === 0) {
+                return '<p style="color: rgba(238, 238, 238, 0.5); text-align: center;">لا توجد تعليقات</p>';
+            }
+            
+            return comments.map(comment => `
+                <div class="comment-item">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                        <div>
+                            <strong style="color: #00adb5;">${comment.author || 'مستخدم'}</strong>
+                            <small style="color: rgba(238, 238, 238, 0.6); margin-right: 1rem;">
+                                <i class="fas fa-clock"></i> ${new Date(comment.createdAt).toLocaleDateString('ar-SA')}
+                            </small>
+                        </div>
+                        <div style="display: flex; gap: 0.3rem;">
+                            <button onclick="approveComment(${comment.id})" class="action-btn edit-btn" title="قبول"><i class="fas fa-check"></i></button>
+                            <button onclick="rejectComment(${comment.id})" class="action-btn delete-btn" title="رفض"><i class="fas fa-times"></i></button>
+                            <button onclick="deleteComment(${comment.id})" class="action-btn delete-btn" title="حذف"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                    <p style="color: rgba(238, 238, 238, 0.9); line-height: 1.6;">${comment.text}</p>
+                </div>
+            `).join('');
+        }
+        
+        function loadActivities() {
+            try {
+                const activities = Database.getActivities();
+                const container = document.getElementById('activitiesManagement');
+                
+                if (activities.length === 0) {
+                    container.innerHTML = '<div class="no-data">لا توجد أنشطة لعرضها</div>';
+                    return;
+                }
+                
+                container.innerHTML = activities.map(activity => `
+                    <div class="project-card" style="margin-bottom: 1rem;">
+                        <div class="project-content">
+                            <h3>${activity.title}</h3>
+                            <p>${activity.description}</p>
+                            <div style="display: flex; gap: 1rem; color: rgba(238, 238, 238, 0.6); font-size: 0.85rem; margin-bottom: 1rem;">
+                                ${activity.date ? `<span><i class="fas fa-calendar"></i> ${new Date(activity.date).toLocaleDateString('ar-SA')}</span>` : ''}
+                                ${activity.location ? `<span><i class="fas fa-map-marker-alt"></i> ${activity.location}</span>` : ''}
+                            </div>
+                            <div class="project-actions">
+                                <button onclick="deleteActivity(${activity.id})" class="action-btn delete-btn"><i class="fas fa-trash"></i> حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                console.log('Error loading activities:', e);
+            }
+        }
+        
+        // ========== تصدير بيانات المشرفين إلى PDF - النسخة النهائية المصححة ==========
+        function exportAdminsToPDF() {
+            try {
+                const admins = Database.getAdmins();
+                
+                if (admins.length === 0) {
+                    alert('لا توجد بيانات مشرفين للتصدير');
+                    return;
+                }
+
+                // إنشاء مستند PDF جديد
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4',
+                    putOnlyUsedFonts: true,
+                    compress: true
+                });
+
+                // تفعيل الاتجاه من اليمين لليسار
+                doc.setR2L(true);
+
+                // إضافة شعار النادي والعنوان
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(28);
+                doc.setTextColor(76, 175, 80);
+                doc.text('النادي العلمي', 105, 20, { align: 'center' });
+
+                doc.setFontSize(22);
+                doc.setTextColor(0, 0, 0);
+                doc.text('تقرير المشرفين', 105, 35, { align: 'center' });
+
+                // إضافة تاريخ التقرير
+                doc.setFontSize(12);
+                doc.setTextColor(100, 100, 100);
+                
+                const today = new Date();
+                const day = today.toLocaleDateString('ar-SA', { weekday: 'long' });
+                const date = today.toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+                doc.text(`تاريخ التقرير: ${day} ${date}`, 105, 45, { align: 'center' });
+
+                // تجهيز بيانات الجدول
+                const tableData = admins.map((admin, index) => {
+                    // تحويل الصلاحيات إلى أسماء عربية
+                    const permissionsList = admin.permissions || [];
+                    let permissionsText = '';
+                    
+                    if (permissionsList.includes('projects')) permissionsText += 'المشاريع';
+                    if (permissionsList.includes('comments')) {
+                        if (permissionsText) permissionsText += '، ';
+                        permissionsText += 'التعليقات';
+                    }
+                    if (permissionsList.includes('activities')) {
+                        if (permissionsText) permissionsText += '، ';
+                        permissionsText += 'الأنشطة';
+                    }
+                    if (permissionsText === '') permissionsText = 'لا توجد صلاحيات';
+
+                    // تنسيق تاريخ آخر دخول
+                    const lastLoginDate = admin.lastLogin 
+                        ? new Date(admin.lastLogin).toLocaleDateString('ar-SA', {
+                            year: 'numeric',
+                            month: 'numeric',
+                            day: 'numeric'
+                          })
+                        : 'لم يسجل بعد';
+
+                    return [
+                        (index + 1).toString(),
+                        admin.name || 'غير محدد',
+                        admin.email || 'غير محدد',
+                        permissionsText,
+                        admin.active ? 'نشط' : 'غير نشط',
+                        lastLoginDate
+                    ];
+                });
+
+                // إضافة الجدول الرئيسي
+                doc.autoTable({
+                    head: [[
+                        'الرقم',
+                        'اسم المشرف',
+                        'البريد الإلكتروني',
+                        'الصلاحيات',
+                        'الحالة',
+                        'آخر دخول'
+                    ]],
+                    body: tableData,
+                    startY: 55,
+                    styles: {
+                        font: 'helvetica',
+                        fontSize: 10,
+                        cellPadding: 4,
+                        halign: 'center',
+                        valign: 'middle',
+                        lineColor: [200, 200, 200],
+                        lineWidth: 0.1,
+                        textColor: [50, 50, 50],
+                        overflow: 'linebreak'
+                    },
+                    headStyles: {
+                        fillColor: [76, 175, 80],
+                        textColor: [255, 255, 255],
+                        fontSize: 11,
+                        fontStyle: 'bold',
+                        halign: 'center'
+                    },
+                    bodyStyles: {
+                        fillColor: [255, 255, 255],
+                        textColor: [0, 0, 0]
+                    },
+                    alternateRowStyles: {
+                        fillColor: [245, 245, 245]
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 20, halign: 'center' },
+                        1: { cellWidth: 35, halign: 'right' },
+                        2: { cellWidth: 45, halign: 'left' },
+                        3: { cellWidth: 40, halign: 'right' },
+                        4: { cellWidth: 25, halign: 'center' },
+                        5: { cellWidth: 30, halign: 'center' }
+                    },
+                    margin: { right: 15, left: 15 },
+                    tableLineColor: [200, 200, 200],
+                    tableLineWidth: 0.1,
+                    didDrawPage: function(data) {
+                        // إضافة ترقيم الصفحات
+                        doc.setFontSize(9);
+                        doc.setTextColor(150, 150, 150);
+                        doc.text(
+                            `الصفحة ${data.pageNumber}`,
+                            doc.internal.pageSize.width - 20,
+                            doc.internal.pageSize.height - 10
+                        );
+                    }
+                });
+
+                // الحصول على الموضع النهائي للجدول
+                const finalY = doc.lastAutoTable.finalY + 20;
+
+                // إضافة خط فاصل
+                doc.setDrawColor(76, 175, 80);
+                doc.setLineWidth(0.5);
+                doc.line(20, finalY - 5, 190, finalY - 5);
+
+                // إضافة ملخص التقرير
+                doc.setFontSize(16);
+                doc.setTextColor(76, 175, 80);
+                doc.text('ملخص التقرير', 105, finalY, { align: 'center' });
+
+                // حساب الإحصائيات
+                const activeCount = admins.filter(a => a.active).length;
+                const inactiveCount = admins.filter(a => !a.active).length;
+                const newAdminsCount = admins.filter(a => {
+                    const createdDate = new Date(a.createdAt);
+                    const now = new Date();
+                    const diffDays = Math.floor((now - createdDate) / (1000 * 60 * 60 * 24));
+                    return diffDays <= 30;
+                }).length;
+
+                const summaryData = [
+                    ['إجمالي عدد المشرفين', admins.length.toString()],
+                    ['المشرفين النشطين', activeCount.toString()],
+                    ['المشرفين غير النشطين', inactiveCount.toString()],
+                    ['مشرفين جدد (آخر 30 يوم)', newAdminsCount.toString()]
+                ];
+
+                // إضافة جدول الملخص
+                doc.autoTable({
+                    body: summaryData,
+                    startY: finalY + 10,
+                    styles: {
+                        font: 'helvetica',
+                        fontSize: 11,
+                        cellPadding: 6,
+                        halign: 'right',
+                        valign: 'middle',
+                        lineColor: [200, 200, 200],
+                        lineWidth: 0.1
+                    },
+                    columnStyles: {
+                        0: { 
+                            cellWidth: 80, 
+                            fontStyle: 'bold', 
+                            fillColor: [240, 240, 240],
+                            halign: 'right'
+                        },
+                        1: { 
+                            cellWidth: 40, 
+                            halign: 'center', 
+                            fillColor: [255, 255, 255],
+                            fontStyle: 'bold',
+                            textColor: [76, 175, 80]
+                        }
+                    },
+                    margin: { right: 50, left: 50 }
+                });
+
+                // إضافة توقيع النادي
+                const signatureY = doc.lastAutoTable.finalY + 25;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(0, 173, 181);
+                doc.text('النادي العلمي - بوابة الإبداع والتميز', 105, signatureY, { align: 'center' });
+                
+                doc.setFontSize(10);
+                doc.setTextColor(150, 150, 150);
+                doc.text('وحدة - اجتهاد - تميز', 105, signatureY + 7, { align: 'center' });
+                
+                // تاريخ ووقت الطباعة
+                const printTime = new Date().toLocaleString('ar-SA', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                doc.text(`تم إنشاء التقرير: ${printTime}`, 105, signatureY + 15, { align: 'center' });
+
+                // حفظ الملف
+                const fileName = `تقرير_المشرفين_${new Date().toISOString().split('T')[0]}.pdf`;
+                doc.save(fileName);
+                
+                alert('✅ تم تصدير التقرير بنجاح');
+
+            } catch (error) {
+                console.error('خطأ في تصدير PDF:', error);
+                alert('❌ حدث خطأ في تصدير التقرير. يرجى المحاولة مرة أخرى.');
+            }
+        }
+        
+        // ========== إدارة المشرفين ==========
+        function openAddAdminModal() {
+            document.getElementById('addAdminModal').classList.add('active');
+            document.getElementById('addAdminForm').reset();
+        }
+        
+        function closeAddAdminModal() {
+            document.getElementById('addAdminModal').classList.remove('active');
+        }
+        
+        function openEditAdminModal(adminId) {
+            try {
+                const admin = Database.getAdmin(adminId);
+                if (!admin) {
+                    alert('المشرف غير موجود');
+                    return;
+                }
+                
+                currentEditingAdminId = adminId;
+                
+                document.getElementById('editAdminId').value = admin.id;
+                document.getElementById('editAdminName').value = admin.name;
+                document.getElementById('editAdminEmail').value = admin.email;
+                
+                const permissions = admin.permissions || [];
+                document.getElementById('editPermProjects').checked = permissions.includes('projects');
+                document.getElementById('editPermComments').checked = permissions.includes('comments');
+                document.getElementById('editPermActivities').checked = permissions.includes('activities');
+                
+                document.getElementById('editAdminModal').classList.add('active');
+            } catch (e) {
+                alert('خطأ في تحميل بيانات المشرف');
+            }
+        }
+        
+        function closeEditAdminModal() {
+            document.getElementById('editAdminModal').classList.remove('active');
+            document.getElementById('editAdminForm').reset();
+            currentEditingAdminId = null;
+        }
+        
+        function toggleAllPermissions() {
+            const allCheckbox = document.getElementById('permAll');
+            const checkboxes = document.querySelectorAll('#addAdminModal .permissions-grid input[type="checkbox"]:not(#permAll)');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = allCheckbox.checked;
+            });
+        }
+        
+        function generateAdminPassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
+            let password = '';
+            for (let i = 0; i < 12; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('newAdminPassword').value = password;
+        }
+        
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+        
+        // إضافة مشرف جديد
+        document.getElementById('addAdminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('newAdminName').value.trim();
+            const email = document.getElementById('newAdminEmail').value.trim();
+            const password = document.getElementById('newAdminPassword').value;
+            
+            if (!name || !email || !password) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            
+            const permissions = [];
+            if (document.getElementById('permProjects').checked) permissions.push('projects');
+            if (document.getElementById('permComments').checked) permissions.push('comments');
+            if (document.getElementById('permActivities').checked) permissions.push('activities');
+            
+            if (permissions.length === 0) {
+                alert('يرجى اختيار صلاحية واحدة على الأقل');
+                return;
+            }
+            
+            const secretCode = generateSecretCode();
+            const loginCode = 'ADM-' + Date.now().toString(36).toUpperCase() + '-' + secretCode;
+            
+            const admin = {
+                name: name,
+                email: email,
+                password: password,
+                secretCode: secretCode,
+                loginCode: loginCode,
+                permissions: permissions,
+                active: true,
+                createdAt: new Date().toISOString()
+            };
+            
+            const addedAdmin = Database.addAdmin(admin);
+            
+            if (addedAdmin) {
+                lastAddedAdminCode = {
+                    id: addedAdmin.id,
+                    name: admin.name,
+                    email: admin.email,
+                    secretCode: secretCode,
+                    loginCode: loginCode
+                };
+                
+                closeAddAdminModal();
+                loadDashboardData();
+                
+                setTimeout(() => {
+                    showAdminCode(addedAdmin.id);
+                }, 300);
+            } else {
+                alert('حدث خطأ في إضافة المشرف. قد يكون البريد الإلكتروني مستخدماً مسبقاً.');
+            }
+        });
+        
+        // تعديل مشرف
+        document.getElementById('editAdminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentEditingAdminId) {
+                alert('خطأ: لم يتم تحديد المشرف للتعديل');
+                return;
+            }
+            
+            const name = document.getElementById('editAdminName').value.trim();
+            const email = document.getElementById('editAdminEmail').value.trim();
+            const password = document.getElementById('editAdminPassword').value;
+            
+            if (!name || !email) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                alert('يرجى إدخال بريد إلكتروني صحيح');
+                return;
+            }
+            
+            const permissions = [];
+            if (document.getElementById('editPermProjects').checked) permissions.push('projects');
+            if (document.getElementById('editPermComments').checked) permissions.push('comments');
+            if (document.getElementById('editPermActivities').checked) permissions.push('activities');
+            
+            if (permissions.length === 0) {
+                alert('يرجى اختيار صلاحية واحدة على الأقل');
+                return;
+            }
+            
+            const updates = {
+                name: name,
+                email: email,
+                permissions: permissions,
+                updatedAt: new Date().toISOString()
+            };
+            
+            if (password) {
+                updates.password = password;
+            }
+            
+            const success = Database.updateAdmin(currentEditingAdminId, updates);
+            
+            if (success) {
+                alert('✅ تم تحديث بيانات المشرف بنجاح');
+                closeEditAdminModal();
+                loadDashboardData();
+            } else {
+                alert('❌ حدث خطأ في تحديث بيانات المشرف');
+            }
+        });
+        
+        function toggleAdminStatus(adminId) {
+            try {
+                const admin = Database.getAdmin(adminId);
+                if (!admin) {
+                    alert('المشرف غير موجود');
+                    return;
+                }
+                
+                const newStatus = !admin.active;
+                const message = newStatus ? 'تفعيل' : 'تعطيل';
+                
+                if (!confirm(`هل تريد ${message} هذا المشرف؟`)) return;
+                
+                const success = Database.updateAdmin(adminId, { active: newStatus });
+                
+                if (success) {
+                    alert(`✅ تم ${message} المشرف بنجاح`);
+                    loadDashboardData();
+                }
+            } catch (e) {
+                alert('حدث خطأ في تغيير حالة المشرف');
+            }
+        }
+        
+        function deleteAdmin(adminId) {
+            try {
+                const admin = Database.getAdmin(adminId);
+                if (!admin) {
+                    alert('المشرف غير موجود');
+                    return;
+                }
+                
+                if (!confirm(`هل أنت متأكد من حذف المشرف "${admin.name}"؟`)) return;
+                
+                const success = Database.deleteAdmin(adminId);
+                
+                if (success) {
+                    alert('✅ تم حذف المشرف بنجاح');
+                    loadDashboardData();
+                }
+            } catch (e) {
+                alert('❌ حدث خطأ في حذف المشرف');
+            }
+        }
+        
+        // ========== عرض أكواد المشرفين ==========
+        function showAdminCode(adminId) {
+            try {
+                let admin = null;
+                
+                if (lastAddedAdminCode && lastAddedAdminCode.id === adminId) {
+                    admin = lastAddedAdminCode;
+                } else {
+                    admin = Database.getAdmin(adminId);
+                }
+                
+                if (!admin) {
+                    alert('لم يتم العثور على بيانات المشرف');
+                    return;
+                }
+                
+                document.getElementById('codeAdminName').textContent = admin.name;
+                document.getElementById('codeAdminEmail').textContent = admin.email;
+                document.getElementById('adminSecretCode').textContent = admin.secretCode || admin.loginCode;
+                
+                const loginLink = window.location.origin + window.location.pathname.replace('owner-dashboard.html', 'index.html');
+                document.getElementById('adminLoginLink').textContent = loginLink;
+                
+                const copyBtn = document.getElementById('copyCodeBtn');
+                copyBtn.innerHTML = '<i class="fas fa-copy"></i> نسخ جميع المعلومات';
+                copyBtn.style.background = '#9c27b0';
+                
+                document.getElementById('adminCodeModal').classList.add('active');
+            } catch (e) {
+                alert('خطأ في عرض بيانات المشرف');
+            }
+        }
+        
+        function closeAdminCodeModal() {
+            document.getElementById('adminCodeModal').classList.remove('active');
+        }
+        
+        function showAllAdminCodes() {
+            try {
+                const admins = Database.getAdmins();
+                if (admins.length === 0) {
+                    alert('لا توجد أكواد مشرفين لعرضها');
+                    return;
+                }
+                
+                let codesText = "🎫 أكواد جميع المشرفين:\n\n";
+                
+                admins.forEach(admin => {
+                    codesText += `👤 الاسم: ${admin.name}\n`;
+                    codesText += `📧 البريد: ${admin.email}\n`;
+                    codesText += `🔑 الكود: ${admin.secretCode || admin.loginCode}\n`;
+                    codesText += `📊 الصلاحيات: ${(admin.permissions || []).map(p => {
+                        if (p === 'projects') return 'مشاريع';
+                        if (p === 'comments') return 'تعليقات';
+                        if (p === 'activities') return 'أنشطة';
+                        return p;
+                    }).join(', ')}\n`;
+                    codesText += `✅ الحالة: ${admin.active ? 'نشط' : 'غير نشط'}\n`;
+                    codesText += "─".repeat(40) + "\n\n";
+                });
+                
+                alert(codesText);
+            } catch (e) {
+                alert('خطأ في عرض الأكواد');
+            }
+        }
+        
+        function copyAdminCode() {
+            const adminName = document.getElementById('codeAdminName').textContent;
+            const adminEmail = document.getElementById('codeAdminEmail').textContent;
+            const secretCode = document.getElementById('adminSecretCode').textContent;
+            const loginLink = document.getElementById('adminLoginLink').textContent;
+            
+            const codeText = `معلومات الدخول للمشرف:
+👤 اسم المشرف: ${adminName}
+📧 البريد الإلكتروني: ${adminEmail}
+🔑 كود الدخول السري: ${secretCode}
+🔗 رابط الدخول: ${loginLink}
+
+📝 تعليمات الدخول:
+1. اذهب إلى صفحة الدخول الرئيسية
+2. اضغط على "الدخول كمشرف"
+3. اختر "الدخول بالكود الخاص"
+4. أدخل الكود السري أعلاه
+5. اضغط على "الدخول بالكود"`;
+
+            navigator.clipboard.writeText(codeText).then(() => {
+                const copyBtn = document.getElementById('copyCodeBtn');
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> تم النسخ!';
+                copyBtn.style.background = '#4caf50';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> نسخ جميع المعلومات';
+                    copyBtn.style.background = '#9c27b0';
+                }, 2000);
+            }).catch(() => {
+                alert('فشل في نسخ النص');
+            });
+        }
+        
+        // ========== إدارة التعليقات ==========
+        function approveComment(commentId) {
+            const success = Database.updateComment(commentId, { status: 'approved' });
+            if (success) {
+                loadComments();
+                loadDashboardStats();
+            }
+        }
+        
+        function rejectComment(commentId) {
+            const success = Database.updateComment(commentId, { status: 'rejected' });
+            if (success) {
+                loadComments();
+                loadDashboardStats();
+            }
+        }
+        
+        function deleteComment(commentId) {
+            if (!confirm('هل أنت متأكد من حذف هذا التعليق؟')) return;
+            
+            const success = Database.deleteComment(commentId);
+            if (success) {
+                loadComments();
+                loadDashboardStats();
+            }
+        }
+        
+        // ========== إدارة المشاريع مع رفع الصور ==========
+        function openAddProjectModal() {
+            document.getElementById('addProjectModal').classList.add('active');
+            document.getElementById('addProjectForm').reset();
+            currentProjectImage = null;
+            document.getElementById('projectImagePreviewContainer').style.display = 'none';
+        }
+        
+        function closeAddProjectModal() {
+            document.getElementById('addProjectModal').classList.remove('active');
+            currentProjectImage = null;
+        }
+        
+        function previewProjectImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('حجم الصورة كبير جداً. الحد الأقصى 5 ميجابايت');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentProjectImage = e.target.result;
+                    document.getElementById('projectImagePreview').src = e.target.result;
+                    document.getElementById('projectImagePreviewContainer').style.display = 'inline-block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removeProjectImage() {
+            currentProjectImage = null;
+            document.getElementById('projectImageInput').value = '';
+            document.getElementById('projectImagePreviewContainer').style.display = 'none';
+        }
+        
+        document.getElementById('addProjectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const project = {
+                title: document.getElementById('projectTitle').value,
+                description: document.getElementById('projectDescription').value,
+                category: document.getElementById('projectCategory').value,
+                image: currentProjectImage || null,
+                featured: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            const addedProject = Database.addProject(project);
+            if (addedProject) {
+                alert('✅ تم إضافة المشروع بنجاح');
+                closeAddProjectModal();
+                loadProjects();
+                loadDashboardStats();
+            } else {
+                alert('❌ حدث خطأ في إضافة المشروع');
+            }
+        });
+        
+        function openEditProjectModal(projectId) {
+            try {
+                const project = Database.getProject(projectId);
+                if (!project) {
+                    alert('المشروع غير موجود');
+                    return;
+                }
+                
+                document.getElementById('editProjectId').value = project.id;
+                document.getElementById('editProjectTitle').value = project.title;
+                document.getElementById('editProjectDescription').value = project.description;
+                document.getElementById('editProjectCategory').value = project.category;
+                
+                currentEditProjectImage = project.image || null;
+                
+                if (currentEditProjectImage) {
+                    document.getElementById('editProjectImagePreview').src = currentEditProjectImage;
+                    document.getElementById('editProjectImagePreviewContainer').style.display = 'inline-block';
+                } else {
+                    document.getElementById('editProjectImagePreviewContainer').style.display = 'none';
+                }
+                
+                document.getElementById('editProjectModal').classList.add('active');
+            } catch (e) {
+                alert('خطأ في تحميل بيانات المشروع');
+            }
+        }
+        
+        function closeEditProjectModal() {
+            document.getElementById('editProjectModal').classList.remove('active');
+            document.getElementById('editProjectForm').reset();
+            currentEditProjectImage = null;
+        }
+        
+        function previewEditProjectImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('حجم الصورة كبير جداً. الحد الأقصى 5 ميجابايت');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentEditProjectImage = e.target.result;
+                    document.getElementById('editProjectImagePreview').src = e.target.result;
+                    document.getElementById('editProjectImagePreviewContainer').style.display = 'inline-block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removeEditProjectImage() {
+            currentEditProjectImage = null;
+            document.getElementById('editProjectImageInput').value = '';
+            document.getElementById('editProjectImagePreviewContainer').style.display = 'none';
+        }
+        
+        document.getElementById('editProjectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const projectId = parseInt(document.getElementById('editProjectId').value);
+            
+            const updates = {
+                title: document.getElementById('editProjectTitle').value,
+                description: document.getElementById('editProjectDescription').value,
+                category: document.getElementById('editProjectCategory').value,
+                image: currentEditProjectImage,
+                updatedAt: new Date().toISOString()
+            };
+            
+            const success = Database.updateProject(projectId, updates);
+            if (success) {
+                alert('✅ تم تحديث المشروع بنجاح');
+                closeEditProjectModal();
+                loadProjects();
+                loadDashboardStats();
+            } else {
+                alert('❌ حدث خطأ في تحديث المشروع');
+            }
+        });
+        
+        function deleteProject(projectId) {
+            if (!confirm('هل أنت متأكد من حذف هذا المشروع؟')) return;
+            
+            const success = Database.deleteProject(projectId);
+            if (success) {
+                loadProjects();
+                loadDashboardStats();
+                alert('✅ تم حذف المشروع');
+            } else {
+                alert('❌ حدث خطأ في حذف المشروع');
+            }
+        }
+        
+        // ========== إدارة الأنشطة ==========
+        function openAddActivityModal() {
+            document.getElementById('addActivityModal').classList.add('active');
+            document.getElementById('addActivityForm').reset();
+        }
+        
+        function closeAddActivityModal() {
+            document.getElementById('addActivityModal').classList.remove('active');
+        }
+        
+        document.getElementById('addActivityForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const activity = {
+                title: document.getElementById('activityTitle').value,
+                description: document.getElementById('activityDescription').value,
+                date: document.getElementById('activityDate').value || null,
+                location: document.getElementById('activityLocation').value || null,
+                createdAt: new Date().toISOString()
+            };
+            
+            const addedActivity = Database.addActivity(activity);
+            if (addedActivity) {
+                alert('✅ تم إضافة النشاط بنجاح');
+                closeAddActivityModal();
+                loadActivities();
+                loadDashboardStats();
+            } else {
+                alert('❌ حدث خطأ في إضافة النشاط');
+            }
+        });
+        
+        function deleteActivity(activityId) {
+            if (!confirm('هل أنت متأكد من حذف هذا النشاط؟')) return;
+            
+            const success = Database.deleteActivity(activityId);
+            if (success) {
+                loadActivities();
+                loadDashboardStats();
+                alert('✅ تم حذف النشاط');
+            } else {
+                alert('❌ حدث خطأ في حذف النشاط');
+            }
+        }
+        
+        // ========== دوال إضافية ==========
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu li').forEach(i => i.classList.remove('active'));
+            
+            document.getElementById(`${sectionId}-section`).classList.add('active');
+            
+            const menuItem = document.querySelector(`.sidebar-menu a[onclick*="${sectionId}"]`);
+            if (menuItem) {
+                menuItem.parentElement.classList.add('active');
+            }
+            
+            if (sectionId === 'dashboard') {
+                loadDashboardData();
+            } else if (sectionId === 'comments') {
+                loadComments();
+            } else if (sectionId === 'projects') {
+                loadProjects();
+            } else if (sectionId === 'activities') {
+                loadActivities();
+            }
+        }
+        
+        function setupEventListeners() {
+            // No additional listeners needed
+        }
+        
+        function exportAdminsData() {
+            try {
+                const admins = Database.getAdmins();
+                const dataStr = JSON.stringify(admins, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+                
+                const fileName = `admins-${new Date().toISOString().split('T')[0]}.json`;
+                
+                const link = document.createElement('a');
+                link.href = dataUri;
+                link.download = fileName;
+                link.click();
+                
+                alert('✅ تم تصدير البيانات بنجاح');
+            } catch (e) {
+                alert('❌ خطأ في تصدير البيانات');
+            }
+        }
+        
+        // ========== دوال التحقق ==========
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function generateSecretCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+    </script>
+</body>
+</html>

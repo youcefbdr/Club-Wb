@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../admin.css" />
+    <title>تعليمات الدخول للمشرفين</title>
+    <style>
+        .instructions-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(57, 62, 70, 0.8);
+            border-radius: 15px;
+            border: 2px solid #00adb5;
+        }
+        
+        .instructions-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .instructions-header h1 {
+            color: #00adb5;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .instruction-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 173, 181, 0.3);
+        }
+        
+        .instruction-card h3 {
+            color: #00adb5;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .steps-list {
+            list-style-type: decimal;
+            padding-right: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .steps-list li {
+            margin-bottom: 0.5rem;
+            padding-right: 0.5rem;
+            color: rgba(238, 238, 238, 0.9);
+        }
+        
+        .code-example {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            color: #00adb5;
+            margin: 1rem 0;
+            border: 1px solid rgba(0, 173, 181, 0.5);
+            direction: ltr;
+            text-align: center;
+        }
+        
+        .important-note {
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #ff9800;
+        }
+        
+        .warning-note {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #f44336;
+        }
+        
+        .success-note {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #4caf50;
+        }
+        
+        .info-box {
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="../assets/svg/Image1.png" alt="شعار النادي" />
+                <h2>📚 تعليمات الدخول للمشرفين</h2>
+            </div>
+            <div class="user-info">
+                <button onclick="goBack()" class="logout-btn" style="background: #00adb5;">← العودة</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="instructions-container">
+        <div class="instructions-header">
+            <h1>🎫 دليل الدخول إلى لوحة تحكم المشرفين</h1>
+            <p style="color: rgba(238, 238, 238, 0.7);">
+                إرشادات كاملة لكيفية استخدام كود الدخول الخاص بك
+            </p>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>📋 المعلومات التي تحتاجها:</h3>
+            <p style="color: rgba(238, 238, 238, 0.9); margin-bottom: 1rem;">
+                عند إضافتك كمشرف، ستحصل على المعلومات التالية من مالك الموقع:
+            </p>
+            <ul style="color: rgba(238, 238, 238, 0.8); padding-right: 1.5rem;">
+                <li><strong>👤 اسمك:</strong> الاسم المسجل في النظام</li>
+                <li><strong>📧 بريدك الإلكتروني:</strong> البريد المسجل للدخول</li>
+                <li><strong>🔑 كود الدخول السري:</strong> مكون من 6 أحرف وأرقام</li>
+                <li><strong>🔗 رابط الموقع:</strong> للدخول إلى الصفحة الرئيسية</li>
+            </ul>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>🚀 طريقة الدخول بالكود:</h3>
+            <ol class="steps-list">
+                <li>اذهب إلى الصفحة الرئيسية للموقع</li>
+                <li>اضغط على زر <strong>"الدخول كمشرف"</strong></li>
+                <li>اختر <strong>"الدخول بالكود الخاص"</strong> من الخيارات</li>
+                <li>أدخل الكود السري الذي حصلت عليه من المالك</li>
+                <li>اضغط على زر <strong>"الدخول بالكود"</strong></li>
+                <li>ستتم توجيهك تلقائياً إلى لوحة التحكم</li>
+            </ol>
+            
+            <div class="code-example">
+                مثال للكود: <strong>ABC123</strong>
+            </div>
+            
+            <div class="important-note">
+                ⚠️ <strong>ملاحظة هامة:</strong> الكود حساس لحالة الأحرف (Case Sensitive).<br>
+                تأكد من إدخال الأحرف الكبيرة والصغيرة كما هي.
+            </div>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>🔐 طريقة الدخول التقليدية:</h3>
+            <p style="color: rgba(238, 238, 238, 0.9); margin-bottom: 1rem;">
+                يمكنك أيضاً الدخول باستخدام البريد الإلكتروني وكلمة المرور:
+            </p>
+            <ol class="steps-list">
+                <li>اذهب إلى الصفحة الرئيسية للموقع</li>
+                <li>اضغط على زر <strong>"الدخول كمشرف"</strong></li>
+                <li>اختر <strong>"الدخول بالبريد والباسورد"</strong></li>
+                <li>أدخل البريد الإلكتروني وكلمة المرور</li>
+                <li>اضغط على زر <strong>"دخول"</strong></li>
+            </ol>
+            
+            <div class="info-box">
+                💡 <strong>نصيحة:</strong> ننصح باستخدام طريقة الكود السري للأمان الأعلى.
+            </div>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>🔒 تغيير كلمة المرور:</h3>
+            <p style="color: rgba(238, 238, 238, 0.9);">
+                بعد دخولك إلى لوحة التحكم لأول مرة، ننصحك بتغيير كلمة المرور:
+            </p>
+            <ol class="steps-list">
+                <li>اذهب إلى قسم <strong>"الملف الشخصي"</strong> من القائمة الجانبية</li>
+                <li>أدخل كلمة المرور الجديدة في الحقل المخصص</li>
+                <li>اضغط على زر <strong>"حفظ التغييرات"</strong></li>
+                <li>احفظ كلمة المرور الجديدة في مكان آمن</li>
+            </ol>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>🆘 في حالة فقدان الكود:</h3>
+            <p style="color: rgba(238, 238, 238, 0.9);">
+                إذا فقدت كود الدخول الخاص بك:
+            </p>
+            <ol class="steps-list">
+                <li>تواصل مع مالك الموقع مباشرة</li>
+                <li>أخبره بأنك فقدت كود الدخول</li>
+                <li>سيعطيك مالك الموقع كوداً جديداً</li>
+                <li>احفظ الكود الجديد في مكان آمن</li>
+            </ol>
+            
+            <div class="warning-note">
+                ❌ <strong>تحذير:</strong> لا تشارك كود الدخول مع أي شخص.<br>
+                هذا الكود هو وسيلة التحقق الوحيدة لدخولك إلى لوحة التحكم.
+            </div>
+        </div>
+        
+        <div class="instruction-card">
+            <h3>✅ بعد الدخول بنجاح:</h3>
+            <p style="color: rgba(238, 238, 238, 0.9); margin-bottom: 1rem;">
+                ماذا يمكنك أن تفعل في لوحة التحكم:
+            </p>
+            <ul style="color: rgba(238, 238, 238, 0.8); padding-right: 1.5rem;">
+                <li>📁 <strong>إدارة المشاريع:</strong> إضافة وتعديل وحذف المشاريع</li>
+                <li>💬 <strong>مراجعة التعليقات:</strong> قبول أو رفض أو حذف تعليقات الزوار</li>
+                <li>📅 <strong>إدارة الأنشطة:</strong> إضافة وتعديل الفعاليات والملتقيات</li>
+                <li>👤 <strong>الملف الشخصي:</strong> تحديث بيانات حسابك</li>
+            </ul>
+            
+            <div class="success-note">
+                ✅ <strong>تهانينا!</strong> أنت الآن جزء من فريق إدارة الموقع.<br>
+                استخدم صلاحياتك بمسؤولية لإثراء المحتوى وتحسين تجربة المستخدمين.
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <p style="color: rgba(238, 238, 238, 0.7); margin-bottom: 1rem;">
+                لمزيد من المساعدة، تواصل مع مالك الموقع:
+            </p>
+            <a href="mailto:mkbusiness202@gmail.com" class="btn btn-primary" style="display: inline-block; padding: 0.75rem 2rem; text-decoration: none;">
+                📧 تواصل مع المالك
+            </a>
+            <button onclick="goToLogin()" class="btn btn-secondary" style="margin-right: 1rem;">
+                🔐 الذهاب إلى صفحة الدخول
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user && user.role === 'admin') {
+                window.location.href = "dashboard.html";
+            } else {
+                window.location.href = "../index.html";
+            }
+        }
+        
+        function goToLogin() {
+            window.location.href = "../index.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>نادي الرياضيات - الدخول</title>
+    <style>
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #2196F3;
+            --dark-blue: #0D47A1;
+            --primary-orange: #FF9800;
+            --dark-orange: #F57C00;
+            --primary-green: #4CAF50;
+            --dark-green: #2E7D32;
+            --bg-dark: #0A1929;
+            --bg-darker: #07121F;
+            --text-light: #EEEEEE;
+            --text-dim: rgba(238, 238, 238, 0.7);
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-darker));
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* خلفية مزخرفة */
+        .pattern-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .pattern-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.05), rgba(33, 150, 243, 0.02));
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .pattern-circle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: -100px;
+            right: -100px;
+            background: rgba(33, 150, 243, 0.03);
+            animation-delay: 0s;
+        }
+        
+        .pattern-circle:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: -50px;
+            left: -50px;
+            background: rgba(255, 152, 0, 0.03);
+            animation-delay: -5s;
+        }
+        
+        .pattern-circle:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 20%;
+            background: rgba(76, 175, 80, 0.03);
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        /* الحاوية الرئيسية */
+        .main-container {
+            max-width: 1300px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* الجانب الأيسر - الشعار والشعار */
+        .motto-section {
+            text-align: center;
+            padding: 2rem;
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .club-logo {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 2rem;
+            animation: pulse 3s infinite ease-in-out;
+        }
+        
+        .motto-title {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .motto-1 { color: var(--primary-blue); text-shadow: 0 0 20px rgba(33, 150, 243, 0.3); }
+        .motto-2 { color: var(--primary-orange); text-shadow: 0 0 20px rgba(255, 152, 0, 0.3); }
+        .motto-3 { color: var(--primary-green); text-shadow: 0 0 20px rgba(76, 175, 80, 0.3); }
+        
+        .motto-description {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+        
+        /* الجانب الأيمن - بطاقات الدخول */
+        .login-section {
+            background: rgba(10, 25, 41, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .login-header h2 {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+        
+        .login-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 1.8rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .login-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .login-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-visitor { border-color: var(--primary-blue); }
+        .card-admin { border-color: var(--primary-orange); }
+        .card-owner { border-color: var(--primary-green); }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .card-visitor .card-icon { background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue)); }
+        .card-admin .card-icon { background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange)); }
+        .card-owner .card-icon { background: linear-gradient(135deg, var(--primary-green), var(--dark-green)); }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .card-visitor .card-title { color: var(--primary-blue); }
+        .card-admin .card-title { color: var(--primary-orange); }
+        .card-owner .card-title { color: var(--primary-green); }
+        
+        .card-description {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-right: 4.5rem;
+        }
+        
+        /* نماذج الدخول */
+        .login-form-container {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+        }
+        
+        .login-form {
+            display: none;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            animation: fadeIn 0.3s;
+        }
+        
+        .login-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.2);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(33, 150, 243, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .btn-orange {
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            color: white;
+        }
+        
+        .btn-green {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            display: none;
+        }
+        
+        .error-message.active {
+            display: block;
+            animation: shake 0.5s;
+        }
+        
+        .form-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .form-tab {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .form-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .form-tab.active {
+            background: rgba(255, 152, 0, 0.2);
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+        
+        /* Animations */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .motto-section {
+                order: 2;
+            }
+            
+            .login-section {
+                order: 1;
+            }
+            
+            .motto-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .login-section {
+                padding: 2rem;
+            }
+            
+            .motto-title {
+                font-size: 2.5rem;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.8rem;
+            }
+            
+            .card-description {
+                margin-right: 0;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .motto-title {
+                font-size: 2rem;
+            }
+            
+            .club-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .login-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .card-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية مزخرفة -->
+    <div class="pattern-bg">
+        <div class="pattern-circle"></div>
+        <div class="pattern-circle"></div>
+        <div class="pattern-circle"></div>
+    </div>
+    
+    <!-- الحاوية الرئيسية -->
+    <div class="main-container">
+        <!-- الجانب الأيمن - بطاقات الدخول -->
+        <div class="login-section">
+            <div class="login-header">
+                <img src="assets/svg/Image1.png" alt="شعار النادي العلمي" class="club-logo">
+                <h2>نادي الرياضيات</h2>
+                <p>بوابة الدخول </p>
+            </div>
+            
+            <div class="login-cards">
+                <!-- بطاقة الزائر -->
+                <div class="login-card card-visitor" onclick="goToVisitor()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="card-title">الدخول كزائر</h3>
+                    </div>
+                </div>
+                
+                <!-- بطاقة الناشط/المشرف -->
+                <div class="login-card card-admin" onclick="showAdminModal()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h3 class="card-title">الدخول كناشط</h3>
+                    </div>
+                </div>
+                
+                <!-- بطاقة المالك -->
+                <div class="login-card card-owner" onclick="showOwnerModal()">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="card-title">الدخول كمالك</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- نموذج دخول النشطاء -->
+            <div class="login-form-container">
+                <!-- نموذج دخول النشطاء -->
+                <div class="login-form" id="adminLoginForm">
+                    <h3 style="color: #FF9800; margin-bottom: 1.5rem; text-align: center;">
+                        <i class="fas fa-user-shield"></i> دخول النشطاء
+                    </h3>
+                    
+                    <div class="form-tabs">
+                        <button class="form-tab active" onclick="showEmailForm()">
+                            <i class="fas fa-envelope"></i> البريد والرقم السري
+                        </button>
+                        <button class="form-tab" onclick="showCodeForm()">
+                            <i class="fas fa-key"></i> الدخول بالكود
+                        </button>
+                    </div>
+                    
+                    <!-- نموذج الدخول بالبريد -->
+                    <form id="emailLoginForm" style="display: block;">
+                        <div class="form-group">
+                            <label for="adminEmail">البريد الإلكتروني</label>
+                            <input type="email" id="adminEmail" placeholder="admin@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="adminPassword">الرقم السري</label>
+                            <input type="password" id="adminPassword" placeholder="أدخل الرقم السري" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeAdminForm()">
+                                <i class="fas fa-times"></i> إلغاء
+                            </button>
+                            <button type="submit" class="btn btn-orange" onclick="loginWithEmail(event)">
+                                <i class="fas fa-sign-in-alt"></i> دخول
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- نموذج الدخول بالكود -->
+                    <form id="codeLoginForm" style="display: none;">
+                        <div class="form-group">
+                            <label for="adminCode">الكود السري</label>
+                            <input type="text" id="adminCode" placeholder="أدخل الكود السري" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeAdminForm()">
+                                <i class="fas fa-times"></i> إلغاء
+                            </button>
+                            <button type="submit" class="btn btn-orange" onclick="loginWithCode(event)">
+                                <i class="fas fa-key"></i> دخول بالكود
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="error-message" id="adminError"></div>
+                </div>
+                
+                <!-- نموذج دخول المالك -->
+                <div class="login-form" id="ownerLoginForm">
+                    <h3 style="color: #4CAF50; margin-bottom: 1.5rem; text-align: center;">
+                        <i class="fas fa-crown"></i> دخول المالك
+                    </h3>
+                    
+                    <form id="ownerForm">
+                        <div class="form-group">
+                            <label for="ownerEmail">البريد الإلكتروني</label>
+                            <input type="email" id="ownerEmail" placeholder="owner@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ownerPassword">الرقم السري</label>
+                            <input type="password" id="ownerPassword" placeholder="أدخل الرقم السري" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeOwnerForm()">
+                                <i class="fas fa-times"></i> إلغاء
+                            </button>
+                            <button type="submit" class="btn btn-green" onclick="loginOwner(event)">
+                                <i class="fas fa-unlock-alt"></i> دخول المالك
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="error-message" id="ownerError"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <p style="color: rgba(238, 238, 238, 0.5); font-size: 0.85rem;">
+                    <i class="fas fa-shield-alt"></i> جميع البيانات محمية ومشفرة
+                </p>
+            </div>
+        </div>
+        
+        <!-- الجانب الأيسر - الشعار والشعار -->
+        <div class="motto-section">
+            <div class="motto-title">
+                <div class="motto-1">وحدة</div>
+                <div class="motto-2">اجتهاد</div>
+                <div class="motto-3">تميز</div>
+            </div>
+            <p class="motto-description">
+             مرحباً بكم في منصة نادي الرياضيات ، حيث يجتمع الطموح مع الإبداع 
+            </p>
+            <div style="color: rgba(238, 238, 238, 0.4); font-size: 0.9rem;">
+                <i class="fas fa-quote-right"></i> وقل ربي زدني علما
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="db.js"></script>
+    <script>
+        // تهيئة قاعدة البيانات
+        initializeDB();
+        
+        // بيانات المالك الثابتة
+        const OWNER_CREDENTIALS = {
+            email: "sayafyoucef3@gmail.com",
+            password: "owner123"
+        };
+        
+        // دوال التنقل
+        function goToVisitor() {
+            window.location.href = "pages/visitor.html";
+        }
+        
+        function showAdminModal() {
+            hideAllForms();
+            document.getElementById('adminLoginForm').style.display = 'block';
+            document.getElementById('ownerLoginForm').style.display = 'none';
+            document.getElementById('emailLoginForm').style.display = 'block';
+            document.getElementById('codeLoginForm').style.display = 'none';
+            document.getElementById('adminError').classList.remove('active');
+            
+            // تحديث التبويبات
+            document.querySelectorAll('.form-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.form-tab')[0].classList.add('active');
+        }
+        
+        function showOwnerModal() {
+            hideAllForms();
+            document.getElementById('ownerLoginForm').style.display = 'block';
+            document.getElementById('adminLoginForm').style.display = 'none';
+            document.getElementById('ownerError').classList.remove('active');
+            document.getElementById('ownerForm').reset();
+        }
+        
+        function hideAllForms() {
+            document.getElementById('adminLoginForm').style.display = 'none';
+            document.getElementById('ownerLoginForm').style.display = 'none';
+        }
+        
+        function closeAdminForm() {
+            document.getElementById('adminLoginForm').style.display = 'none';
+        }
+        
+        function closeOwnerForm() {
+            document.getElementById('ownerLoginForm').style.display = 'none';
+        }
+        
+        function showEmailForm() {
+            document.getElementById('emailLoginForm').style.display = 'block';
+            document.getElementById('codeLoginForm').style.display = 'none';
+            document.getElementById('adminError').classList.remove('active');
+            
+            document.querySelectorAll('.form-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+        
+        function showCodeForm() {
+            document.getElementById('emailLoginForm').style.display = 'none';
+            document.getElementById('codeLoginForm').style.display = 'block';
+            document.getElementById('adminError').classList.remove('active');
+            
+            document.querySelectorAll('.form-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+        
+        // تسجيل دخول المشرفين بالبريد
+        function loginWithEmail(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            
+            if (!email || !password) {
+                document.getElementById('adminError').textContent = 'يرجى إدخال البريد الإلكتروني والرقم السري';
+                document.getElementById('adminError').classList.add('active');
+                return;
+            }
+            
+            const admins = getAdmins();
+            const admin = admins.find(a => a.email === email && a.password === password && a.active);
+            
+            if (admin) {
+                setCurrentUser({
+                    id: admin.id,
+                    email: admin.email,
+                    name: admin.name,
+                    role: 'admin',
+                    permissions: admin.permissions || ['projects', 'comments', 'activities']
+                });
+                window.location.href = "pages/dashboard.html";
+            } else {
+                document.getElementById('adminError').textContent = 'بيانات الدخول غير صحيحة';
+                document.getElementById('adminError').classList.add('active');
+            }
+        }
+        
+        // تسجيل دخول المشرفين بالكود
+        function loginWithCode(event) {
+            event.preventDefault();
+            
+            const code = document.getElementById('adminCode').value.trim();
+            
+            if (!code) {
+                document.getElementById('adminError').textContent = 'يرجى إدخال الكود السري';
+                document.getElementById('adminError').classList.add('active');
+                return;
+            }
+            
+            const admins = getAdmins();
+            const admin = admins.find(a => 
+                (a.secretCode === code || a.loginCode === code) && 
+                a.active
+            );
+            
+            if (admin) {
+                setCurrentUser({
+                    id: admin.id,
+                    email: admin.email,
+                    name: admin.name,
+                    role: 'admin',
+                    permissions: admin.permissions || ['projects', 'comments', 'activities']
+                });
+                window.location.href = "pages/dashboard.html";
+            } else {
+                document.getElementById('adminError').textContent = 'الكود غير صحيح أو منتهي الصلاحية';
+                document.getElementById('adminError').classList.add('active');
+            }
+        }
+        
+        // تسجيل دخول المالك
+        function loginOwner(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('ownerEmail').value.trim();
+            const password = document.getElementById('ownerPassword').value.trim();
+            
+            if (!email || !password) {
+                document.getElementById('ownerError').textContent = 'يرجى إدخال البريد الإلكتروني والرقم السري';
+                document.getElementById('ownerError').classList.add('active');
+                return;
+            }
+            
+            if (email === OWNER_CREDENTIALS.email && password === OWNER_CREDENTIALS.password) {
+                setCurrentUser({
+                    email: email,
+                    name: "مالك الموقع",
+                    role: 'owner',
+                    accessLevel: 'full'
+                });
+                window.location.href = "pages/owner-dashboard.html";
+            } else {
+                document.getElementById('ownerError').textContent = 'بيانات الدخول غير صحيحة';
+                document.getElementById('ownerError').classList.add('active');
+            }
+        }
+        
+        // التحقق من المستخدم الحالي
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = getCurrentUser();
+            if (user) {
+                if (user.role === 'owner') {
+                    window.location.href = "pages/owner-dashboard.html";
+                } else if (user.role === 'admin') {
+                    window.location.href = "pages/dashboard.html";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
